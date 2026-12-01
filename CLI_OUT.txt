@@ -1,0 +1,115 @@
+=== RESET database via sp_load_bubble_up_db ===
+Reset successful: True
+
+=== READ all employees ===
+{'employee_id': 1, 'first_name': 'James', 'last_name': 'Wilson', 'phone_number': '586-0101'}
+{'employee_id': 2, 'first_name': 'Maria', 'last_name': 'Garcia', 'phone_number': '247-7495'}
+{'employee_id': 3, 'first_name': 'David', 'last_name': 'Chen', 'phone_number': '521-2374'}
+{'employee_id': 4, 'first_name': 'Sarah', 'last_name': 'Kim', 'phone_number': '539-6287'}
+{'employee_id': 5, 'first_name': 'Michael', 'last_name': 'Brown', 'phone_number': '808-2015'}
+{'employee_id': 6, 'first_name': 'Emily', 'last_name': 'Davis', 'phone_number': '956-7854'}
+
+=== READ employee by id = 1 ===
+{'employee_id': 1, 'first_name': 'James', 'last_name': 'Wilson', 'phone_number': '586-0101'}
+
+=== READ employee by id = 999 (no match) ===
+(no rows returned)
+
+=== READ all locations ===
+{'location_id': 1, 'location_name': 'Downtown Center', 'address': '167 Main St.'}
+{'location_id': 2, 'location_name': 'University Campus', 'address': '421 Study Dr.'}
+{'location_id': 3, 'location_name': 'Farmers Market', 'address': '765 Lucky Ave.'}
+
+=== READ location by id = 1 ===
+{'location_id': 1, 'location_name': 'Downtown Center', 'address': '167 Main St.'}
+
+=== READ location by id = 999 (no match) ===
+(no rows returned)
+
+=== READ all schedules ===
+{'schedule_id': 1, 'location_name': 'Downtown Center', 'date_time_in': datetime.datetime(2026, 11, 1, 10, 0), 'date_time_out': datetime.datetime(2026, 11, 1, 18, 0)}
+{'schedule_id': 2, 'location_name': 'University Campus', 'date_time_in': datetime.datetime(2026, 11, 2, 11, 0), 'date_time_out': datetime.datetime(2026, 11, 2, 19, 0)}
+{'schedule_id': 3, 'location_name': 'Farmers Market', 'date_time_in': datetime.datetime(2026, 11, 3, 9, 0), 'date_time_out': datetime.datetime(2026, 11, 3, 16, 0)}
+{'schedule_id': 4, 'location_name': 'Downtown Center', 'date_time_in': datetime.datetime(2026, 11, 4, 18, 0), 'date_time_out': datetime.datetime(2026, 11, 5, 2, 0)}
+{'schedule_id': 5, 'location_name': 'University Campus', 'date_time_in': datetime.datetime(2026, 11, 5, 12, 0), 'date_time_out': datetime.datetime(2026, 11, 5, 20, 0)}
+
+=== READ schedule by id = 1 ===
+{'schedule_id': 1, 'location_name': 'Downtown Center', 'date_time_in': datetime.datetime(2026, 11, 1, 10, 0), 'date_time_out': datetime.datetime(2026, 11, 1, 18, 0)}
+
+=== READ schedule by id = 999 (no match) ===
+(no rows returned)
+
+=== READ all sales ===
+{'sale_id': 1, 'first_name': 'James', 'last_name': 'Wilson', 'location_name': 'Downtown Center', 'amount': Decimal('24.50'), 'date_time': datetime.datetime(2026, 11, 1, 12, 30)}
+{'sale_id': 2, 'first_name': 'Maria', 'last_name': 'Garcia', 'location_name': 'Downtown Center', 'amount': Decimal('18.75'), 'date_time': datetime.datetime(2026, 11, 1, 15, 45)}
+{'sale_id': 3, 'first_name': 'David', 'last_name': 'Chen', 'location_name': 'University Campus', 'amount': Decimal('32.00'), 'date_time': datetime.datetime(2026, 11, 2, 13, 15)}
+{'sale_id': 4, 'first_name': 'Michael', 'last_name': 'Brown', 'location_name': 'Farmers Market', 'amount': Decimal('45.25'), 'date_time': datetime.datetime(2026, 11, 3, 11, 20)}
+{'sale_id': 5, 'first_name': 'James', 'last_name': 'Wilson', 'location_name': 'Downtown Center', 'amount': Decimal('27.50'), 'date_time': datetime.datetime(2026, 11, 4, 23, 30)}
+
+=== READ sale by id = 1 ===
+{'sale_id': 1, 'first_name': 'James', 'last_name': 'Wilson', 'location_name': 'Downtown Center', 'amount': Decimal('24.50'), 'date_time': datetime.datetime(2026, 11, 1, 12, 30)}
+
+=== READ sale by id = 999 (no match) ===
+(no rows returned)
+
+=== READ all employee_schedules ===
+{'employee_schedule_id': 1, 'employee_id': 1, 'schedule_id': 1}
+{'employee_schedule_id': 2, 'employee_id': 2, 'schedule_id': 1}
+{'employee_schedule_id': 3, 'employee_id': 3, 'schedule_id': 2}
+{'employee_schedule_id': 4, 'employee_id': 4, 'schedule_id': 2}
+{'employee_schedule_id': 5, 'employee_id': 5, 'schedule_id': 3}
+{'employee_schedule_id': 6, 'employee_id': 6, 'schedule_id': 3}
+{'employee_schedule_id': 7, 'employee_id': 1, 'schedule_id': 4}
+{'employee_schedule_id': 8, 'employee_id': 3, 'schedule_id': 4}
+{'employee_schedule_id': 9, 'employee_id': 2, 'schedule_id': 5}
+{'employee_schedule_id': 10, 'employee_id': 5, 'schedule_id': 5}
+
+=== READ employee_schedule by id = 1 ===
+{'employee_schedule_id': 1, 'employee_id': 1, 'schedule_id': 1}
+
+=== READ employee_schedule by id = 999 (no match) ===
+(no rows returned)
+
+=== CREATE employee_schedule via sp_create_employee_schedule (employee_id=4, schedule_id=5) ===
+New employee_schedule_id: 11
+
+=== READ new employee_schedule by id = 11 (after CREATE) ===
+{'employee_schedule_id': 11, 'employee_id': 4, 'schedule_id': 5}
+
+=== CREATE duplicate (employee_id=1, schedule_id=1) - should fail ===
+Create failed: 1062 (23000): Duplicate entry '1-1' for key 'uq_employee_schedule'
+Returned: 0
+
+=== CREATE with invalid employee_id=999 - should fail ===
+Create failed: 1452 (23000): Cannot add or update a child row: a foreign key constraint fails (`cs340_owensk`.`employee_schedules`, CONSTRAINT `fk_employee_id` FOREIGN KEY (`employee_id`) REFERENCES `employees` (`employee_id`) ON DELETE CASCADE ON UPDATE CASCADE)
+Returned: 0
+
+=== UPDATE employee_schedule id = 11 via sp_update_employee_schedule to (employee_id=6, schedule_id=4) ===
+Rows updated: 1
+
+=== READ employee_schedule by id = 11 (after UPDATE) ===
+{'employee_schedule_id': 11, 'employee_id': 6, 'schedule_id': 4}
+
+=== UPDATE missing employee_schedule id = 999 - no row to update ===
+Rows updated: 0
+
+=== DELETE employee_schedule id = 11 via sp_delete_employee_schedule ===
+Rows deleted: 1
+
+=== READ employee_schedule by id = 11 (after DELETE) ===
+(no rows returned)
+
+=== DELETE missing employee_schedule id = 999 - no row to delete ===
+Rows deleted: 0
+
+=== READ all employee_schedules (after all changes) ===
+{'employee_schedule_id': 1, 'employee_id': 1, 'schedule_id': 1}
+{'employee_schedule_id': 2, 'employee_id': 2, 'schedule_id': 1}
+{'employee_schedule_id': 3, 'employee_id': 3, 'schedule_id': 2}
+{'employee_schedule_id': 4, 'employee_id': 4, 'schedule_id': 2}
+{'employee_schedule_id': 5, 'employee_id': 5, 'schedule_id': 3}
+{'employee_schedule_id': 6, 'employee_id': 6, 'schedule_id': 3}
+{'employee_schedule_id': 7, 'employee_id': 1, 'schedule_id': 4}
+{'employee_schedule_id': 8, 'employee_id': 3, 'schedule_id': 4}
+{'employee_schedule_id': 9, 'employee_id': 2, 'schedule_id': 5}
+{'employee_schedule_id': 10, 'employee_id': 5, 'schedule_id': 5}
